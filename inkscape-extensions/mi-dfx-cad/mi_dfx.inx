@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>AutoCAD DXF Limpio</name>
+    <id>org.custom.output.mi_dxf</id>
+    <param name="units" type="optiongroup" appearance="combo" gui-text="Unidades del DXF:">
+        <option value="mm">Milímetros (mm)</option>
+        <option value="cm">Centímetros (cm)</option>
+        <option value="m">Metros (m)</option>
+        <option value="in">Pulgadas (in)</option>
+        <option value="ft">Pies (ft)</option>
+        <option value="px">Píxeles (px)</option>
+    </param>
+    <param name="tolerance" type="float" min="0.001" max="10" gui-text="Tolerancia de curvas:">0.1</param>
+    <output>
+        <extension>.dxf</extension>
+        <mimetype>image/x-dxf</mimetype>
+        <filetypename>AutoCAD DXF Limpio (*.dxf)</filetypename>
+        <filetypetooltip>Exportar a DXF limpio para AutoCAD</filetypetooltip>
+    </output>
+    <script>
+        <command location="inx" interpreter="python">mi_dfx.py</command>
+    </script>
+</inkscape-extension>
