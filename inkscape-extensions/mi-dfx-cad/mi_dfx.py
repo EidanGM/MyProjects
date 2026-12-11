@@ -238,10 +238,22 @@ class MiDxfExport(inkex.OutputExtension):
         point = (Transform(mat) @ node.transform).apply_to_point((x, y))
         cx, cy = self.convert_point(point)
 
-        font_size = node.style.get("font-size")
+        font_size = None
+        if node.style:
+            font_size = node.style.get("font-size")
+        if not font_size:
+            font_size = node.get("font-size")
+        if not font_size:
+            inline_style = node.get("style", "")
+            for declaration in inline_style.split(";"):
+                if ":" in declaration:
+                    name, value = declaration.split(":", 1)
+                    if name.strip() == "font-size":
+                        font_size = value.strip()
+                        break
         try:
-            height = float(self.svg.to_dimensional(str(font_size), self.options.units))
-        except (TypeError, ValueError):
+            height = float(self.svg.to_dimensional(str(font_size or "12px"), self.options.units))
+        except (AttributeError, TypeError, ValueError):
             height = float(self.svg.to_dimensional("12px", self.options.units))
         height *= self.output_scale
         if height <= 1e-9:
