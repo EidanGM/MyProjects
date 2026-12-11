@@ -11,6 +11,11 @@
         <option value="px">Píxeles (px)</option>
     </param>
     <param name="tolerance" type="float" min="0.001" max="10" gui-text="Tolerancia de curvas:">0.1</param>
+    <param name="export-text" type="boolean" gui-text="Exportar textos como entidades TEXT">true</param>
+    <param name="export-fills" type="boolean" gui-text="Exportar rellenos como HATCH SOLID">true</param>
+    <param name="scale-factor" type="float" min="0.001" max="1000" gui-text="Factor de escala:">1</param>
+    <param name="target-width" type="float" min="0" max="100000" gui-text="Ancho final en unidades (0 = no usar):">0</param>
+    <param name="target-height" type="float" min="0" max="100000" gui-text="Alto final en unidades (0 = no usar):">0</param>
     <output>
         <extension>.dxf</extension>
         <mimetype>image/x-dxf</mimetype>
