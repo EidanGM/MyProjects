@@ -321,6 +321,10 @@ class MiDxfExport(inkex.OutputExtension):
         if len(points) < 3:
             return
 
+        # LibreCAD and older CAD applications expect each boundary vertex once
+        # and use the closed flag instead of a repeated first vertex.
+        points = list(points)
+
         seed_x, seed_y = points[0]
         self.layers.add(self.current_layer)
         self.add(
@@ -353,13 +357,14 @@ class MiDxfExport(inkex.OutputExtension):
             " 72",
             "1",
             " 73",
-            "1",
+            "1" if closed else "0",
             " 93",
             str(len(points)),
         )
         for x, y in points:
             self.add(" 10", self.number(x), " 20", self.number(y))
-        self.add(" 97", "0", " 75", "0", " 76", "1", " 98", "0")
+        self.add(" 97", "0", " 75", "0", " 76", "1", " 98", "1")
+        self.add(" 10", self.number(seed_x), " 20", self.number(seed_y))
 
     def configure_output_scale(self):
         width_px = float(self.svg.viewport_width)
